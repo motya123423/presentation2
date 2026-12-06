@@ -335,6 +335,261 @@ button {
   font-weight: 700;
 }
 
+/* Problem slides */
+.slide--problem {
+  --accent: #fbbf24;
+}
+
+.slide--problem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 65% at 22% 45%, rgba(251, 191, 36, 0.1), transparent 65%);
+  opacity: 0;
+}
+
+.slide--problem.active {
+  animation: problem-slide-in 0.5s ease both;
+}
+
+.slide--problem.active::before {
+  animation: problem-bg-pulse 6s ease-in-out infinite;
+}
+
+.slide--problem .slide-image {
+  border-color: #b45309;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 42px rgba(251, 191, 36, 0.2);
+}
+
+.slide--problem.active .slide-image {
+  animation: problem-image-in 1s var(--ease-out) both;
+}
+
+.slide--problem .slide-content {
+  position: relative;
+}
+
+.slide--problem .slide-content::before,
+.slide--problem .slide-content::after {
+  content: "";
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.slide--problem .slide-content::before {
+  top: -1.1rem;
+  left: -1.2rem;
+  border-top: 2px solid rgba(251, 191, 36, 0.5);
+  border-left: 2px solid rgba(251, 191, 36, 0.5);
+  border-top-left-radius: 10px;
+}
+
+.slide--problem .slide-content::after {
+  right: -1.2rem;
+  bottom: -1.1rem;
+  border-right: 2px solid rgba(251, 191, 36, 0.5);
+  border-bottom: 2px solid rgba(251, 191, 36, 0.5);
+  border-bottom-right-radius: 10px;
+}
+
+.slide--problem.active .slide-content::before,
+.slide--problem.active .slide-content::after {
+  animation: bracket-in 0.7s var(--ease-out) both;
+}
+
+.slide--problem .slide-kicker {
+  gap: 0.55rem;
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.slide--problem .slide-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
+  animation: alert-dot 1.4s ease-in-out infinite;
+}
+
+.slide--problem h1 {
+  margin-top: 1.3rem;
+}
+
+.slide--problem.active h1 {
+  animation: problem-title-in 0.8s var(--ease-out) both;
+}
+
+.problem-line {
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 1rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.7);
+}
+
+.slide--problem.active .problem-line {
+  animation: problem-line-in 0.9s var(--ease-out) both;
+}
+
+.problem-highlight {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.slide--problem.active .problem-highlight {
+  animation: highlight-in 0.7s var(--ease-out) both;
+}
+
+.problem-highlight-value {
+  color: var(--accent);
+  font-size: clamp(2.6rem, 4.8vw, 4.4rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 30px rgba(251, 191, 36, 0.35);
+}
+
+.problem-highlight-label {
+  color: #cbd5e1;
+  font-size: clamp(1rem, 1.4vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.slide--problem .problem-lead {
+  max-width: 560px;
+  margin-top: 0.9rem;
+}
+
+.problem-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.problem-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.07);
+  color: #fde68a;
+  font-size: clamp(0.9rem, 1vw, 1.05rem);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.problem-chips li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+
+.slide--problem.active .problem-chips li {
+  animation: chip-in 0.55s var(--ease-out) both;
+}
+
+.slide--problem.active .problem-chips li:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.slide--problem.active .problem-chips li:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes problem-slide-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes problem-bg-pulse {
+  0%,
+  100% { opacity: 0.25; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes problem-image-in {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    filter: grayscale(1) contrast(1.15);
+    transform: scale(1.05);
+  }
+  60% {
+    filter: grayscale(0.2) contrast(1.05);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    filter: grayscale(0) contrast(1);
+    transform: scale(1);
+  }
+}
+
+@keyframes problem-title-in {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(8px);
+    letter-spacing: 0.04em;
+  }
+  60% {
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.055em;
+  }
+}
+
+@keyframes problem-line-in {
+  from { width: 0; opacity: 0; }
+  to { width: 64px; opacity: 1; }
+}
+
+@keyframes highlight-in {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes bracket-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 0.7; transform: scale(1); }
+}
+
+@keyframes alert-dot {
+  0%,
+  100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
 .slide--final {
   padding-block: clamp(3.5rem, 6vh, 5.5rem);
 }
@@ -804,6 +1059,33 @@ button {
 
   .cost-circle {
     width: clamp(104px, 30vw, 128px);
+  }
+
+  .slide--problem .slide-content::before,
+  .slide--problem .slide-content::after {
+    display: none;
+  }
+
+  .problem-line {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .problem-highlight {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .problem-highlight-value {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .problem-chips {
+    justify-content: center;
+  }
+
+  .problem-chips li {
+    font-size: 0.82rem;
   }
 
   .slide--final {
