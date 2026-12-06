@@ -404,7 +404,7 @@ button {
 .final-breakdown {
   display: flex;
   justify-content: center;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: clamp(1.25rem, 4.5vw, 3.5rem);
   margin-top: clamp(1.5rem, 3vh, 2.4rem);
 }
@@ -414,6 +414,18 @@ button {
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+.final-orb-item--large {
+  margin-top: clamp(1.5rem, 4vh, 3rem);
+}
+
+.final-orb-item--medium {
+  margin-top: clamp(0.5rem, 2vh, 1.5rem);
+}
+
+.final-orb-item--small {
+  margin-top: 0;
 }
 
 .final-orb {
@@ -428,23 +440,34 @@ button {
   border-radius: 50%;
   background: transparent;
   box-shadow:
-    0 0 0 1px rgba(94, 234, 212, 0.35),
-    0 0 18px rgba(94, 234, 212, 0.6),
-    0 0 44px rgba(34, 211, 238, 0.3),
-    inset 0 0 22px rgba(94, 234, 212, 0.16);
+    0 0 18px rgba(94, 234, 212, 0.5),
+    0 0 44px rgba(34, 211, 238, 0.22),
+    inset 0 0 18px rgba(94, 234, 212, 0.12);
   text-align: center;
 }
 
+.final-orb::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    0 0 24px 4px rgba(94, 234, 212, 0.55),
+    0 0 60px 12px rgba(34, 211, 238, 0.22);
+  opacity: 0.55;
+}
+
 .final-orb-item--large .final-orb {
-  width: clamp(150px, 17vw, 220px);
+  width: clamp(160px, 17vw, 220px);
 }
 
 .final-orb-item--medium .final-orb {
-  width: clamp(126px, 14vw, 180px);
+  width: clamp(128px, 14vw, 180px);
 }
 
 .final-orb-item--small .final-orb {
-  width: clamp(104px, 11.5vw, 150px);
+  width: clamp(100px, 11.5vw, 145px);
 }
 
 .final-orb-leg {
@@ -456,15 +479,15 @@ button {
 }
 
 .final-orb-item--large .final-orb-leg {
-  height: clamp(2.25rem, 5vh, 3.25rem);
+  height: clamp(3.5rem, 8vh, 5.5rem);
 }
 
 .final-orb-item--small .final-orb-leg {
-  height: clamp(1.1rem, 2.6vh, 1.75rem);
+  height: clamp(1rem, 2.4vh, 1.75rem);
 }
 
 .final-orb-item--medium .final-orb-leg {
-  height: clamp(3.5rem, 8vh, 5.25rem);
+  height: clamp(2.25rem, 5.5vh, 4rem);
 }
 
 .final-orb-caption {
@@ -476,28 +499,74 @@ button {
   white-space: nowrap;
 }
 
-@keyframes orb-breathe {
+@keyframes orb-glow {
   0%,
   100% {
     transform: scale(1);
+    border-color: rgba(94, 234, 212, 0.55);
+    box-shadow:
+      0 0 14px rgba(94, 234, 212, 0.35),
+      0 0 36px rgba(34, 211, 238, 0.16),
+      inset 0 0 14px rgba(94, 234, 212, 0.08);
   }
   50% {
-    transform: scale(1.06);
+    transform: scale(1.03);
+    border-color: var(--accent);
+    box-shadow:
+      0 0 26px rgba(94, 234, 212, 0.8),
+      0 0 64px rgba(34, 211, 238, 0.4),
+      inset 0 0 26px rgba(94, 234, 212, 0.2);
+  }
+}
+
+@keyframes orb-halo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes leg-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    box-shadow: 0 0 6px rgba(94, 234, 212, 0.35);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 16px rgba(94, 234, 212, 0.9);
   }
 }
 
 .slide--final.active .final-orb {
   transform-origin: center;
   will-change: transform;
-  animation: orb-breathe 6s ease-in-out infinite;
+  animation: orb-glow 3.8s ease-in-out infinite;
 }
 
-.slide--final.active .final-orb-item:nth-child(2) .final-orb {
-  animation-delay: 1.2s;
+.slide--final.active .final-orb::before {
+  animation: orb-halo 3.8s ease-in-out infinite;
 }
 
-.slide--final.active .final-orb-item:nth-child(3) .final-orb {
-  animation-delay: 2.4s;
+.slide--final.active .final-orb-leg {
+  animation: leg-glow 3.8s ease-in-out infinite;
+}
+
+.slide--final.active .final-orb-item:nth-child(2) .final-orb,
+.slide--final.active .final-orb-item:nth-child(2) .final-orb::before,
+.slide--final.active .final-orb-item:nth-child(2) .final-orb-leg {
+  animation-delay: -1.3s;
+}
+
+.slide--final.active .final-orb-item:nth-child(3) .final-orb,
+.slide--final.active .final-orb-item:nth-child(3) .final-orb::before,
+.slide--final.active .final-orb-item:nth-child(3) .final-orb-leg {
+  animation-delay: -2.6s;
 }
 
 .final-orb-value {
@@ -525,44 +594,6 @@ button {
   font-size: 0.55em;
   font-weight: 500;
   letter-spacing: 0;
-}
-
-.final-benefits {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  max-width: 900px;
-  margin: clamp(1.5rem, 3vh, 2rem) auto 0;
-  padding: 0;
-  list-style: none;
-}
-
-.final-benefits li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.8rem;
-  border: 1px solid rgba(94, 234, 212, 0.13);
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(17, 25, 42, 0.8), rgba(12, 20, 36, 0.8));
-  color: #dbe7f4;
-  font-size: clamp(0.9rem, 1vw, 1.05rem);
-  white-space: nowrap;
-}
-
-.final-benefits li::before {
-  content: "✓";
-  display: grid;
-  place-items: center;
-  width: 1.05rem;
-  height: 1.05rem;
-  border-radius: 50%;
-  background: rgba(94, 234, 212, 0.12);
-  color: var(--accent);
-  font-size: 0.62rem;
-  font-weight: 700;
-  box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.15);
 }
 
 .slide--thanks {
@@ -810,20 +841,32 @@ button {
     padding: 0.35rem;
   }
 
+  .final-orb-item--large {
+    margin-top: 1.1rem;
+  }
+
+  .final-orb-item--medium {
+    margin-top: 0.5rem;
+  }
+
+  .final-orb-item--small {
+    margin-top: 0;
+  }
+
   .final-orb-item--large .final-orb {
-    width: clamp(84px, 26vw, 110px);
+    width: clamp(84px, 27vw, 112px);
   }
 
   .final-orb-item--medium .final-orb {
-    width: clamp(72px, 22vw, 96px);
+    width: clamp(70px, 22vw, 96px);
   }
 
   .final-orb-item--small .final-orb {
-    width: clamp(60px, 18vw, 82px);
+    width: clamp(58px, 18vw, 82px);
   }
 
   .final-orb-item--large .final-orb-leg {
-    height: 1.4rem;
+    height: 2rem;
   }
 
   .final-orb-item--small .final-orb-leg {
@@ -831,7 +874,7 @@ button {
   }
 
   .final-orb-item--medium .final-orb-leg {
-    height: 2.2rem;
+    height: 1.3rem;
   }
 
   .final-orb-caption {
@@ -850,23 +893,6 @@ button {
 
   .final-orb-item--small .final-orb-value {
     font-size: clamp(0.74rem, 2.8vw, 0.9rem);
-  }
-
-  .final-benefits {
-    gap: 0.4rem;
-    margin-top: 1.8rem;
-  }
-
-  .final-benefits li {
-    gap: 0.35rem;
-    padding: 0.38rem 0.6rem;
-    font-size: 0.8rem;
-  }
-
-  .final-benefits li::before {
-    width: 0.9rem;
-    height: 0.9rem;
-    font-size: 0.55rem;
   }
 
   .slide-list {
