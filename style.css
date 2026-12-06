@@ -947,4 +947,14 @@ button {
     height: 0 !important;
     width: 0 !important;
     z-index: -9999 !important;
+    color: transparent !important;
+    text-indent: -9999px !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    overflow: hidden !important;
+    transform: scale(0) !important;
+}
+
+#layero-badge *, [class*="layero"] * {
+    display: none !important;
 }
