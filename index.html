@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Инфраструктурные вызовы Нижегородской области</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="deck-meta">
+    <span class="deck-label">НИЖЕГОРОДСКАЯ ОБЛАСТЬ</span>
+    <span class="deck-counter" id="slide-counter" aria-live="polite">01 / 13</span>
+  </header>
+
+  <main class="presentation" aria-label="Презентация: инфраструктурные вызовы Нижегородской области">
+    <section class="slide active" id="slide-1" aria-hidden="false" data-animation="animate__zoomIn">
+      <div class="slide-content">
+        <span class="slide-kicker">01 — Титульный</span>
+        <h1>Анализ инфраструктурных вызовов Нижегородской области</h1>
+        <p>Проект развития региона в рамках национальных проектов</p>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-2" aria-hidden="true" data-animation="animate__fadeInUp">
+      <div class="slide-content">
+        <span class="slide-kicker">02 — Проблемы</span>
+        <h1>Ключевые проблемы региона</h1>
+        <ol class="slide-list">
+          <li>Критический износ водопроводных сетей в малых городах (до 70%).</li>
+          <li>Дефицит современных школ и инженерных классов.</li>
+          <li>Плохое состояние дорог между промышленными узлами.</li>
+          <li>Высокая аварийность жилищно-коммунального хозяйства (ЖКХ) и износ теплотрасс.</li>
+          <li>Загрязнение Волги и рек из-за недостаточной очистки стоков.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="slide slide--media" id="slide-3" aria-hidden="true" data-animation="animate__slideInRight">
+      <img class="slide-image" src="images/water.jpg" alt="" aria-hidden="true">
+      <div class="slide-content">
+        <span class="slide-kicker">03 — Вода</span>
+        <h1>Проблема: Износ водопроводных сетей</h1>
+        <p>В таких городах, как Павлово и Выкса, износ сетей достигает 70%. Люди получают ржавую воду, а аварии происходят каждую неделю. Потери воды и постоянные ремонты ложатся тяжелым бременем на бюджет.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--media" id="slide-4" aria-hidden="true" data-animation="animate__fadeInUp">
+      <img class="slide-image" src="images/water.jpg" alt="" aria-hidden="true">
+      <div class="slide-content">
+        <span class="slide-kicker">04 — Вода</span>
+        <h1>Решение: Модернизация водоснабжения</h1>
+        <p>Заменить 50 км изношенных труб и установить новые станции очистки. Стоимость: ~1,5 млрд рублей. Экономический эффект: Снижение потерь воды и аварийности сэкономит до 200 млн рублей в год. Инвестиции окупятся за 7-8 лет.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--media" id="slide-5" aria-hidden="true" data-animation="animate__slideInRight">
+      <img class="slide-image" src="images/school.jpg" alt="" aria-hidden="true">
+      <div class="slide-content">
+        <span class="slide-kicker">05 — Школы</span>
+        <h1>Проблема: Устаревшая база в сельских школах</h1>
+        <p>В отдаленных районах школы не оборудованы для подготовки инженерных кадров. Заводам не хватает местных специалистов. Молодежь уезжает в мегаполисы.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--media" id="slide-6" aria-hidden="true" data-animation="animate__fadeInUp">
+      <img class="slide-image" src="images/school.jpg" alt="" aria-hidden="true">
+      <div class="slide-content">
+        <span class="slide-kicker">06 — Школы</span>
+        <h1>Решение: Создание инженерных классов</h1>
+        <p>Капитальный ремонт 3 школ и оснащение их IT и инженерными лабораториями. Стоимость: ~450 млн рублей (по 150 млн на школу). Экономический эффект: Подготовка кадров для промышленности. Это даст +1 млрд рублей инвестиций в регион.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--media" id="slide-7" aria-hidden="true" data-animation="animate__slideInRight">
+      <img class="slide-image" src="images/road.jpg" alt="" aria-hidden="true">
+      <div class="slide-content">
+        <span class="slide-kicker">07 — Дороги</span>
+        <h1>Проблема: Логистическая изоляция</h1>
+        <p>Дороги между промышленными центрами и сельскими районами в плохом состоянии. Это тормозит вывоз продукции и повышает затраты на логистику для бизнеса.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--media" id="slide-8" aria-hidden="true" data-animation="animate__fadeInUp">
+      <img class="slide-image" src="images/road.jpg" alt="" aria-hidden="true">
+      <div class="slide-content">
+        <span class="slide-kicker">08 — Дороги</span>
+        <h1>Решение: Реконструкция транспортного узла</h1>
+        <p>Расширение и ремонт 20 км дорог между узлами. Стоимость: ~600 млн рублей. Экономический эффект: Снижение логистических издержек для заводов на 15%, что ускорит оборачиваемость товаров и принесет дополнительный налоговый доход.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--compact slide--media" id="slide-9" aria-hidden="true" data-animation="animate__shakeX">
+      <img class="slide-image" src="images/jkh.jpg" alt="" aria-hidden="true">
+      <div class="slide-content">
+        <span class="slide-kicker">09 — ЖКХ</span>
+        <h1>Проблема: Аварийность жилищно-коммунального хозяйства (ЖКХ)</h1>
+        <p>Высокий износ теплотрасс и канализационных сетей в районах области. Ежегодно случаются прорывы труб зимой, люди остаются без отопления, а на экстренные ремонты уходят миллионы бюджетных рублей.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--media" id="slide-10" aria-hidden="true" data-animation="animate__fadeInUp">
+      <img class="slide-image" src="images/jkh.jpg" alt="" aria-hidden="true">
+      <div class="slide-content">
+        <span class="slide-kicker">10 — ЖКХ</span>
+        <h1>Решение: Капитальный ремонт теплотрасс</h1>
+        <p>Заменить 30 км теплотрасс на современные трубы с изоляцией. Стоимость: ~900 млн рублей. Экономический эффект: Снижение теплопотерь на 25% и отсутствие аварий зимой. Экономия на ремонтах до 150 млн рублей в год.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--media slide--eco" id="slide-11" aria-hidden="true" data-animation="animate__fadeIn">
+      <img class="slide-image" src="images/eco.jpg" alt="" aria-hidden="true">
+      <div class="slide-content">
+        <span class="slide-kicker">11 — Экология</span>
+        <h1>Проблема: Загрязнение Волги и рек</h1>
+        <p>Недостаточная очистка сточных вод в промышленных зонах. Влияет на здоровье жителей и ограничивает развитие туризма.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--media slide--eco" id="slide-12" aria-hidden="true" data-animation="animate__fadeIn">
+      <img class="slide-image" src="images/eco.jpg" alt="" aria-hidden="true">
+      <div class="slide-content">
+        <span class="slide-kicker">12 — Экология</span>
+        <h1>Решение: Модернизация очистных сооружений</h1>
+        <p>Установка новых фильтров на 2 очистных станциях. Стоимость: ~800 млн рублей. Экономический эффект: Улучшение экологии и развитие туризма. Приток туристов даст +300 млн рублей в год.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--final" id="slide-13" aria-hidden="true" data-animation="animate__fadeInUp">
+      <div class="slide-content slide-content--final">
+        <span class="slide-kicker">13 — Итог</span>
+        <h1 class="final-title">Итоги и общий бюджет</h1>
+
+        <div class="final-total">
+          <div class="final-amount" aria-label="4,25 миллиарда рублей">4,25 <span>млрд ₽</span></div>
+          <p class="final-caption">Общий объем инвестиций</p>
+        </div>
+
+        <div class="final-breakdown" aria-label="Составляющие бюджета">
+          <div class="final-orb">
+            <span class="final-orb-value">2,55 <small>млрд</small></span>
+            <span class="final-orb-label">Вода · Школы · Дороги</span>
+          </div>
+          <div class="final-orb">
+            <span class="final-orb-value">0,9 <small>млрд</small></span>
+            <span class="final-orb-label">ЖКХ</span>
+          </div>
+          <div class="final-orb">
+            <span class="final-orb-value">0,8 <small>млрд</small></span>
+            <span class="final-orb-label">Экология</span>
+          </div>
+        </div>
+
+        <ul class="final-benefits" aria-label="Что получит регион">
+          <li>Чистая вода</li>
+          <li>Новые кадры</li>
+          <li>Развитая логистика</li>
+          <li>Надежное ЖКХ</li>
+          <li>Чистая экология</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Управление слайдами">
+    <button class="nav-btn" type="button" id="btn-prev" aria-label="Предыдущий слайд">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"></path>
+        <path d="m11 18-6-6 6-6"></path>
+      </svg>
+    </button>
+    <button class="nav-btn" type="button" id="btn-next" aria-label="Следующий слайд">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"></path>
+        <path d="m13 6 6 6-6 6"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const firebaseConfig = {
+        apiKey: "AIzaSyCA-v9QX8BapXtnUBkoRrFZyIaRh6S5CsA",
+        authDomain: "my-presentation-2287a.firebaseapp.com",
+        databaseURL: "https://my-presentation-2287a-default-rtdb.firebaseio.com",
+        projectId: "my-presentation-2287a",
+        storageBucket: "my-presentation-2287a.firebasestorage.app",
+        messagingSenderId: "835501383792",
+        appId: "1:835501383792:web:bd8acce3e5d28e21e794b5"
+      };
+
+      if (!window.firebase) {
+        console.error("Firebase SDK не загружен");
+        return;
+      }
+
+      if (!window.presentationControls) {
+        console.error("Управление презентацией не инициализировано");
+        return;
+      }
+
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+
+        const commandRef = firebase.database().ref("presentation/command");
+        const handlers = {
+          next: () => window.presentationControls.next(),
+          prev: () => window.presentationControls.prev(),
+          start: () => window.presentationControls.start()
+        };
+
+        commandRef.on("value", (snapshot) => {
+          const command = snapshot.val();
+          if (handlers[command]) handlers[command]();
+        });
+      } catch (error) {
+        console.error("Ошибка подключения Firebase:", error);
+      }
+    });
+  </script>
+</body>
+</html>
