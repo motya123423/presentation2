@@ -404,51 +404,76 @@ button {
 .final-breakdown {
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: clamp(0.55rem, 2.2vw, 1.35rem);
+  align-items: flex-end;
+  gap: clamp(1.25rem, 4.5vw, 3.5rem);
   margin-top: clamp(1.5rem, 3vh, 2.4rem);
+}
+
+.final-orb-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .final-orb {
   position: relative;
   display: flex;
   flex: 0 0 auto;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: clamp(104px, 14vw, 190px);
   aspect-ratio: 1;
   padding: 0.85rem;
-  border: 2px solid transparent;
+  border: 2px solid var(--accent);
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 22%, rgba(94, 234, 212, 0.17), transparent 48%) padding-box,
-    linear-gradient(145deg, rgba(23, 37, 61, 0.98), rgba(8, 14, 26, 0.98)) padding-box,
-    linear-gradient(145deg, #86efac, #2dd4bf 55%, #22d3ee) border-box;
+  background: transparent;
   box-shadow:
-    0 22px 44px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(94, 234, 212, 0.5),
-    0 0 24px rgba(94, 234, 212, 0.55),
-    0 0 52px rgba(34, 211, 238, 0.3),
-    inset 0 0 26px rgba(94, 234, 212, 0.22);
+    0 0 0 1px rgba(94, 234, 212, 0.35),
+    0 0 18px rgba(94, 234, 212, 0.6),
+    0 0 44px rgba(34, 211, 238, 0.3),
+    inset 0 0 22px rgba(94, 234, 212, 0.16);
   text-align: center;
 }
 
-.final-orb:nth-child(1) {
-  top: -1.35rem;
+.final-orb-item--large .final-orb {
+  width: clamp(150px, 17vw, 220px);
 }
 
-.final-orb:nth-child(3) {
-  top: 1.35rem;
+.final-orb-item--medium .final-orb {
+  width: clamp(126px, 14vw, 180px);
 }
 
-.final-orb::after {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.055);
-  border-radius: 50%;
-  pointer-events: none;
+.final-orb-item--small .final-orb {
+  width: clamp(104px, 11.5vw, 150px);
+}
+
+.final-orb-leg {
+  display: block;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), rgba(94, 234, 212, 0.2));
+  box-shadow: 0 0 10px rgba(94, 234, 212, 0.85);
+}
+
+.final-orb-item--large .final-orb-leg {
+  height: clamp(2.25rem, 5vh, 3.25rem);
+}
+
+.final-orb-item--small .final-orb-leg {
+  height: clamp(1.1rem, 2.6vh, 1.75rem);
+}
+
+.final-orb-item--medium .final-orb-leg {
+  height: clamp(3.5rem, 8vh, 5.25rem);
+}
+
+.final-orb-caption {
+  margin-top: 0.8rem;
+  color: #e2e8f0;
+  font-size: clamp(1.125rem, 1.2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
 @keyframes orb-breathe {
@@ -457,7 +482,7 @@ button {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.05);
+    transform: scale(1.06);
   }
 }
 
@@ -467,21 +492,32 @@ button {
   animation: orb-breathe 6s ease-in-out infinite;
 }
 
-.slide--final.active .final-orb:nth-child(2) {
+.slide--final.active .final-orb-item:nth-child(2) .final-orb {
   animation-delay: 1.2s;
 }
 
-.slide--final.active .final-orb:nth-child(3) {
+.slide--final.active .final-orb-item:nth-child(3) .final-orb {
   animation-delay: 2.4s;
 }
 
 .final-orb-value {
   color: #ffffff;
-  font-size: clamp(1.05rem, 1.65vw, 1.55rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
   white-space: nowrap;
+}
+
+.final-orb-item--large .final-orb-value {
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+}
+
+.final-orb-item--medium .final-orb-value {
+  font-size: clamp(1.3rem, 1.8vw, 1.75rem);
+}
+
+.final-orb-item--small .final-orb-value {
+  font-size: clamp(1.1rem, 1.5vw, 1.5rem);
 }
 
 .final-orb-value small {
@@ -489,15 +525,6 @@ button {
   font-size: 0.55em;
   font-weight: 500;
   letter-spacing: 0;
-}
-
-.final-orb-label {
-  max-width: 84%;
-  margin-top: 0.35rem;
-  color: #a9b8cc;
-  font-size: clamp(0.56rem, 0.75vw, 0.68rem);
-  font-weight: 500;
-  line-height: 1.25;
 }
 
 .final-benefits {
@@ -775,36 +802,54 @@ button {
   }
 
   .final-breakdown {
-    gap: 0.45rem;
-    margin-top: 1.8rem;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
   }
 
   .final-orb {
-    width: clamp(96px, 28vw, 115px);
     padding: 0.35rem;
   }
 
-  .final-orb:nth-child(1) {
-    top: -0.8rem;
+  .final-orb-item--large .final-orb {
+    width: clamp(84px, 26vw, 110px);
   }
 
-  .final-orb:nth-child(3) {
-    top: 0.8rem;
+  .final-orb-item--medium .final-orb {
+    width: clamp(72px, 22vw, 96px);
   }
 
-  .final-orb::after {
-    inset: 6px;
+  .final-orb-item--small .final-orb {
+    width: clamp(60px, 18vw, 82px);
   }
 
-  .final-orb-value {
-    font-size: clamp(0.92rem, 4.2vw, 1.05rem);
+  .final-orb-item--large .final-orb-leg {
+    height: 1.4rem;
   }
 
-  .final-orb-label {
-    max-width: 88%;
-    margin-top: 0.22rem;
-    font-size: 0.54rem;
-    line-height: 1.2;
+  .final-orb-item--small .final-orb-leg {
+    height: 0.7rem;
+  }
+
+  .final-orb-item--medium .final-orb-leg {
+    height: 2.2rem;
+  }
+
+  .final-orb-caption {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    white-space: normal;
+  }
+
+  .final-orb-item--large .final-orb-value {
+    font-size: clamp(0.9rem, 3.6vw, 1.1rem);
+  }
+
+  .final-orb-item--medium .final-orb-value {
+    font-size: clamp(0.82rem, 3.2vw, 1rem);
+  }
+
+  .final-orb-item--small .final-orb-value {
+    font-size: clamp(0.74rem, 2.8vw, 0.9rem);
   }
 
   .final-benefits {
