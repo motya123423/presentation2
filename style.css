@@ -938,3 +938,13 @@ button {
     animation-delay: 0ms !important;
   }
 }
+
+#layero-badge, .layero-badge, [class*="layero"], [id*="layero"], iframe[src*="layero"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    z-index: -9999 !important;
+}
