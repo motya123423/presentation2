@@ -255,6 +255,86 @@ button {
   margin: 1.5rem 0 0;
 }
 
+.solution-meta {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.6rem);
+  margin-top: clamp(1rem, 1.8vh, 1.5rem);
+}
+
+.cost-circle {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(112px, 11vw, 152px);
+  aspect-ratio: 1;
+  padding: 0.75rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    0 0 14px rgba(94, 234, 212, 0.7),
+    0 0 36px rgba(34, 211, 238, 0.3),
+    inset 0 0 20px rgba(94, 234, 212, 0.22);
+  text-align: center;
+}
+
+.cost-label {
+  color: var(--accent);
+  font-size: clamp(0.56rem, 0.68vw, 0.66rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.cost-value {
+  margin-top: 0.3rem;
+  color: #ffffff;
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.cost-value small {
+  color: var(--muted);
+  font-size: 0.55em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.solution-meta .effect-text {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding-left: clamp(0.9rem, 1.4vw, 1.2rem);
+  border-left: 3px solid var(--accent);
+  color: #cbd5e1;
+}
+
+.solution-meta .effect-text::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 10px 2px rgba(94, 234, 212, 0.75);
+  pointer-events: none;
+}
+
+.effect-text .effect-label {
+  color: #e2e8f0;
+  font-weight: 700;
+}
+
 .slide--final {
   padding-block: clamp(3.5rem, 6vh, 5.5rem);
 }
@@ -326,7 +406,7 @@ button {
   justify-content: center;
   align-items: center;
   gap: clamp(0.55rem, 2.2vw, 1.35rem);
-  margin-top: clamp(1rem, 2.4vh, 1.6rem);
+  margin-top: clamp(1.5rem, 3vh, 2.4rem);
 }
 
 .final-orb {
@@ -346,10 +426,20 @@ button {
     linear-gradient(145deg, rgba(23, 37, 61, 0.98), rgba(8, 14, 26, 0.98)) padding-box,
     linear-gradient(145deg, #86efac, #2dd4bf 55%, #22d3ee) border-box;
   box-shadow:
-    0 22px 44px rgba(0, 0, 0, 0.42),
-    0 0 28px rgba(45, 212, 191, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 22px 44px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(94, 234, 212, 0.5),
+    0 0 24px rgba(94, 234, 212, 0.55),
+    0 0 52px rgba(34, 211, 238, 0.3),
+    inset 0 0 26px rgba(94, 234, 212, 0.22);
   text-align: center;
+}
+
+.final-orb:nth-child(1) {
+  top: -1.35rem;
+}
+
+.final-orb:nth-child(3) {
+  top: 1.35rem;
 }
 
 .final-orb::after {
@@ -416,7 +506,7 @@ button {
   justify-content: center;
   gap: 0.5rem;
   max-width: 900px;
-  margin: clamp(1rem, 2.4vh, 1.5rem) auto 0;
+  margin: clamp(1.5rem, 3vh, 2rem) auto 0;
   padding: 0;
   list-style: none;
 }
@@ -632,6 +722,21 @@ button {
     line-height: 1.6;
   }
 
+  .solution-meta {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .solution-meta .effect-text {
+    width: 100%;
+    text-align: left;
+  }
+
+  .cost-circle {
+    width: clamp(104px, 30vw, 128px);
+  }
+
   .slide--final {
     padding: 4.5rem 1.25rem 7rem;
   }
@@ -671,12 +776,20 @@ button {
 
   .final-breakdown {
     gap: 0.45rem;
-    margin-top: 0.9rem;
+    margin-top: 1.8rem;
   }
 
   .final-orb {
     width: clamp(96px, 28vw, 115px);
     padding: 0.35rem;
+  }
+
+  .final-orb:nth-child(1) {
+    top: -0.8rem;
+  }
+
+  .final-orb:nth-child(3) {
+    top: 0.8rem;
   }
 
   .final-orb::after {
@@ -696,7 +809,7 @@ button {
 
   .final-benefits {
     gap: 0.4rem;
-    margin-top: 0.9rem;
+    margin-top: 1.8rem;
   }
 
   .final-benefits li {
