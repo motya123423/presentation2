@@ -234,6 +234,17 @@ button {
   text-wrap: pretty;
 }
 
+.slide:not(.slide--title):not(.slide--final) p {
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  line-height: 1.6;
+}
+
+.slide p .accent-text {
+  color: #e2e8f0;
+  font-size: 1.06em;
+  font-weight: 700;
+}
+
 .slide--media h1 {
   margin-top: 1.25rem;
   font-size: clamp(2.15rem, 4.2vw, 4rem);
@@ -350,6 +361,30 @@ button {
   pointer-events: none;
 }
 
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.slide--final.active .final-orb {
+  transform-origin: center;
+  will-change: transform;
+  animation: orb-breathe 6s ease-in-out infinite;
+}
+
+.slide--final.active .final-orb:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+.slide--final.active .final-orb:nth-child(3) {
+  animation-delay: 2.4s;
+}
+
 .final-orb-value {
   color: #ffffff;
   font-size: clamp(1.05rem, 1.65vw, 1.55rem);
@@ -395,7 +430,7 @@ button {
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(17, 25, 42, 0.8), rgba(12, 20, 36, 0.8));
   color: #dbe7f4;
-  font-size: clamp(0.72rem, 0.8vw, 0.8rem);
+  font-size: clamp(0.9rem, 1vw, 1.05rem);
   white-space: nowrap;
 }
 
@@ -416,8 +451,8 @@ button {
 .slide-list {
   counter-reset: problem;
   display: grid;
-  gap: 0.75rem;
-  width: min(100%, 780px);
+  gap: 0.7rem;
+  width: min(100%, 920px);
   margin: 2rem auto 0;
   padding: 0;
   list-style: none;
@@ -427,12 +462,12 @@ button {
 .slide-list li {
   counter-increment: problem;
   position: relative;
-  padding: 1rem 1.25rem 1rem 3.75rem;
+  padding: 0.8rem 1.25rem 0.8rem 3.5rem;
   border: 1px solid var(--border);
   border-radius: 0.9rem;
   background: rgba(17, 24, 39, 0.45);
   color: #cbd5e1;
-  font-size: clamp(0.95rem, 1.35vw, 1.08rem);
+  font-size: clamp(1.25rem, 1.65vw, 1.55rem);
   line-height: 1.6;
 }
 
@@ -562,10 +597,10 @@ button {
     font-size: clamp(2.4rem, 10vw, 3.8rem);
   }
 
-  .slide p {
+  .slide:not(.slide--title):not(.slide--final) p {
     margin-top: 1.35rem;
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: clamp(1.1rem, 4vw, 1.35rem);
+    line-height: 1.6;
   }
 
   .slide--final {
@@ -629,7 +664,7 @@ button {
   .final-benefits li {
     gap: 0.35rem;
     padding: 0.38rem 0.6rem;
-    font-size: 0.68rem;
+    font-size: 0.8rem;
   }
 
   .final-benefits li::before {
@@ -645,7 +680,7 @@ button {
 
   .slide-list li {
     padding: 0.85rem 0.9rem 0.85rem 3rem;
-    font-size: 0.94rem;
+    font-size: clamp(1.05rem, 3.4vw, 1.25rem);
   }
 
   .slide-list li::before {
